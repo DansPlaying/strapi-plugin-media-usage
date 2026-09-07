@@ -57,7 +57,7 @@ Click **Refresh** at any time to re-fetch the list (useful after editing content
 
 ## How it works
 
-1. The admin panel injects a React component into the Media Library details dialog via `MutationObserver`.
+1. The admin panel injects a React component into the Media Library details dialog via `MutationObserver`. The dialog and the file id are located by DOM structure and by field names Strapi does not translate, so injection works in every admin interface language.
 2. When the user clicks **Check usage**, it calls `GET /media-usage/files/:id/usages` (admin-only route, requires a valid JWT).
 3. The server queries the `files_related_mph` morph table to find all direct references to the file.
 4. For component references, a BFS walks `*_cmps` join tables to resolve the parent content-type entry.
